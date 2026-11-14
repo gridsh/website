@@ -197,15 +197,16 @@ a.ref .tail {
 .strip {
   position: relative;
   border-bottom: 1px solid var(--hairline);
-  margin-bottom: 1.1rem;
+  /* Room for the caption under the line, and air before the first section. */
+  margin-bottom: 3rem;
 }
 
 .strip canvas {
   display: block;
   width: 100%;
   /* The height is set by plan.js, from the width. This holds the space before it runs. */
-  aspect-ratio: 2.9;
-  min-height: 210px;
+  aspect-ratio: 2.4;
+  min-height: 240px;
   cursor: pointer;
 }
 
