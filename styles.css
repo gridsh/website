@@ -1,0 +1,751 @@
+/* Grid site. One page, set like a manual page: mono type, a label column, hairlines.
+   Three themes, light by default: cool drafting paper, blueprint blue, warm black. */
+
+:root {
+  --bg: #eef2f7;
+  --bg-glow: #f9fbfd;
+  --ink: #18263a;
+  --ink-dim: #566980;
+  --hairline: rgba(24, 48, 90, 0.22);
+  --frame-line: rgba(24, 48, 90, 0.14);
+  --accent: #2f6fd0;
+  --accent-strong: #1b55b3;
+  --accent-minor: #6b9be0;
+  --accent-border: #b7cdee;
+  --grid-line: rgba(47, 111, 208, 0.2);
+  --grain-blend: multiply;
+  --grain-opacity: 0.1;
+}
+
+/* Blueprint: white lines on blue. */
+:root[data-theme='blue'] {
+  --bg: #0c2a52;
+  --bg-glow: #123a6e;
+  --ink: #eef4fc;
+  --ink-dim: #a9c0df;
+  --hairline: rgba(214, 230, 255, 0.2);
+  --frame-line: rgba(214, 230, 255, 0.13);
+  --accent: #8fbcff;
+  --accent-strong: #b5d3ff;
+  --accent-minor: #7fa9e6;
+  --accent-border: #35619c;
+  --grid-line: rgba(143, 188, 255, 0.16);
+  --grain-blend: screen;
+  --grain-opacity: 0.05;
+}
+
+/* Dark: warm black, with the same blue for accents. */
+:root[data-theme='dark'] {
+  --bg: #0a0908;
+  --bg-glow: #12100b;
+  --ink: #ece6d6;
+  --ink-dim: #a89f8c;
+  --hairline: rgba(236, 230, 214, 0.14);
+  --frame-line: rgba(236, 230, 214, 0.09);
+  --accent: #4f8fe6;
+  --accent-strong: #8ab6f5;
+  --accent-minor: #6d9ee6;
+  --accent-border: #233f6b;
+  --grid-line: rgba(109, 158, 230, 0.17);
+  --grain-blend: screen;
+  --grain-opacity: 0.055;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* The whole page scales with the window: every size below is in rem, ch or em. */
+  font-size: clamp(14px, 5px + 0.63vw, 29px);
+  height: 100%;
+  background-color: var(--bg);
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--bg);
+  background-image: radial-gradient(110% 80% at 50% 12%, var(--bg-glow) 0%, var(--bg) 60%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+  line-height: 1.62;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* ── Page frame ─────────────────────────────────────────── */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(3rem, 9vh, 6rem) 1.5rem 3rem;
+}
+
+.col,
+.man {
+  width: 100%;
+  max-width: 72ch;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.head {
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 1.05rem;
+  margin-bottom: 2.3rem;
+  letter-spacing: 0.08em;
+}
+
+.head-nav {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+a.name {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a.name:hover {
+  color: var(--accent-strong);
+}
+
+.wordmark {
+  height: 0.78em;
+  width: auto;
+  display: inline-block;
+  vertical-align: -0.01em;
+  shape-rendering: crispEdges;
+}
+
+.links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+  gap: 0.35rem 2.8ch;
+}
+
+a.ref {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+a.ref:hover {
+  color: var(--accent-strong);
+}
+
+a.ref .ext {
+  color: var(--accent-border);
+}
+
+a.ref .tail {
+  color: var(--accent-strong);
+  text-transform: none;
+}
+
+/* ── Title and figure ───────────────────────────────────── */
+
+.page-title {
+  max-width: 27ch;
+  margin-bottom: 2rem;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.strip {
+  position: relative;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 1.1rem;
+}
+
+.strip canvas {
+  display: block;
+  width: 100%;
+  /* The height is set by plan.js, from the width. This holds the space before it runs. */
+  aspect-ratio: 2.9;
+  min-height: 210px;
+  cursor: pointer;
+}
+
+.strip figcaption {
+  position: absolute;
+  right: 0;
+  bottom: -1.55rem;
+}
+
+.strip figcaption button {
+  padding: 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.strip figcaption button:hover {
+  opacity: 1;
+}
+
+.strip figcaption b {
+  color: var(--accent-strong);
+  font-weight: 400;
+}
+
+.strip figcaption .unit {
+  text-transform: none;
+}
+
+/* ── Sections: a label on the left, the text on the right ─ */
+
+section {
+  margin-top: 2rem;
+  scroll-margin-top: 2rem;
+}
+
+section:first-of-type {
+  margin-top: 1.7rem;
+}
+
+h2 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 0.3rem;
+}
+
+.body {
+  color: var(--ink-dim);
+}
+
+.body + .body {
+  margin-top: 0.8rem;
+}
+
+.body strong,
+.body .kbd {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.body .kbd {
+  font-weight: 500;
+}
+
+.body a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-border);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.body a:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.sep {
+  color: var(--accent-border);
+  padding: 0 0.55ch;
+}
+
+.body.note {
+  font-size: 0.78rem;
+}
+
+/* ── Installation box ───────────────────────────────────── */
+
+.install-box {
+  border: 1px solid var(--hairline);
+}
+
+.pm-row {
+  display: flex;
+  align-items: baseline;
+  padding: 0.65rem 1.8ch 0.6rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pm {
+  padding: 0;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ink-dim);
+  transition: color 0.15s ease;
+}
+
+.pm:hover {
+  color: var(--ink);
+}
+
+.pm[aria-pressed='true'] {
+  color: var(--accent-strong);
+}
+
+.pm-row .slash {
+  color: var(--accent-border);
+  padding: 0 1.2ch;
+}
+
+.install {
+  display: flex;
+  align-items: baseline;
+  gap: 2ch;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+  border: 1px solid transparent;
+  padding: 1rem 1.8ch 1.05rem;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.install .prompt {
+  color: var(--accent-strong);
+}
+
+.install .cmd {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.install .hint {
+  margin-left: auto;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  opacity: 0.7;
+}
+
+.install:hover {
+  border-color: var(--accent);
+  background-color: var(--bg);
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--accent-border);
+}
+
+.install:hover .hint,
+.install[data-copied] .hint {
+  color: var(--accent-strong);
+  opacity: 1;
+}
+
+/* A second box under the first, and a box that holds a prompt, not a command. */
+.install-box + .install-box {
+  margin-top: 0.8rem;
+}
+
+.pm-row .pm-label {
+  color: var(--ink-dim);
+}
+
+.install.prose .cmd {
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ── Compatibility chips ────────────────────────────────── */
+
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.5rem;
+}
+
+.tool {
+  border: 1px solid var(--hairline);
+  padding: 0.28rem 1.2ch 0.24rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.tool[hidden] {
+  display: none;
+}
+
+.tool:hover {
+  color: var(--ink);
+  border-color: var(--accent-border);
+}
+
+.tool.extra {
+  animation: chip-in 0.22s ease both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+.tool.more {
+  border-style: dashed;
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .tool.more:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    border-style: solid;
+    color: var(--bg);
+    transform: translate(-3px, -3px);
+    box-shadow: 3px 3px 0 var(--accent-border);
+  }
+}
+
+/* ── Workflow and package rows ──────────────────────────── */
+
+.flow .row {
+  display: flex;
+  color: inherit;
+  text-decoration: none;
+}
+
+.flow .row + .row {
+  margin-top: 0.28rem;
+}
+
+.flow .key {
+  flex: 0 0 17ch;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.flow .key i {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--accent-strong);
+}
+
+.flow .what {
+  color: var(--ink-dim);
+  transition: color 0.15s ease;
+}
+
+.flow a.row:hover .what {
+  color: var(--ink);
+}
+
+.flow a.row:hover .key {
+  color: var(--accent-strong);
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+
+.foot {
+  margin-top: 4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-dim);
+}
+
+.foot-rows {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.foot-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.foot-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.foot-row li + li::before {
+  content: '·';
+  padding: 0 1.1ch;
+  color: var(--accent-border);
+}
+
+.foot a {
+  position: relative;
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.foot a:hover,
+.foot a:focus-visible {
+  color: var(--ink);
+}
+
+.foot a[data-external]::after {
+  content: '↗' / '';
+  position: absolute;
+  left: 100%;
+  top: -0.3em;
+  margin-left: 0.2ch;
+  font-size: 0.85em;
+  color: var(--accent-strong);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.foot a[data-external]:hover::after,
+.foot a[data-external]:focus-visible::after {
+  opacity: 1;
+}
+
+.foot-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.theme-cycle {
+  padding: 0;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  transition: color 0.15s ease;
+}
+
+.theme-cycle:hover {
+  color: var(--ink);
+}
+
+.theme-cycle [data-mode] {
+  color: var(--accent-strong);
+}
+
+/* ── A grid along the bottom of the window, fading out upward ─ */
+
+.grid-fade {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 46vh;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to top, var(--grid-line) 1px, transparent 1px);
+  background-size: 2.4rem 2.4rem;
+  background-position: center bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.45) 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.45) 35%, transparent 100%);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Paper grain over everything ────────────────────────── */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  z-index: 7;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ── Wide: the label column ─────────────────────────────── */
+
+@media (min-width: 900px) {
+  .col,
+  .man {
+    max-width: 96ch;
+  }
+
+  .man section {
+    display: grid;
+    grid-template-columns: 13ch 1fr;
+    column-gap: 4ch;
+    align-items: baseline;
+  }
+
+  .man section > * {
+    grid-column: 2;
+  }
+
+  .man section > h2 {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  .man section.sec-start {
+    align-items: start;
+  }
+
+  .man section.sec-start > h2 {
+    line-height: 1.1;
+    margin-top: 0.1rem;
+  }
+
+  .foot-row {
+    display: grid;
+    grid-template-columns: 13ch 1fr;
+    column-gap: 4ch;
+    align-items: baseline;
+  }
+}
+
+/* ── Narrow ─────────────────────────────────────────────── */
+
+@media (max-width: 899.9px) {
+  .man h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .foot-rows {
+    gap: 1rem;
+  }
+
+  .foot-label {
+    margin-bottom: 0.2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .head-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .links {
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 0.3rem 2.2ch;
+  }
+
+  .foot-row a,
+  .theme-cycle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .foot-row a[data-external]::after {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .page {
+    padding-inline: 1rem;
+  }
+
+  .flow .row {
+    flex-direction: column;
+  }
+
+  .flow .row + .row {
+    margin-top: 0.7rem;
+  }
+
+  .flow .key {
+    flex-basis: auto;
+  }
+
+  /* The command wraps beside its prompt; Copy drops to its own line. */
+  .install {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1.5ch;
+  }
+
+  .install .hint {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tool.extra {
+    animation: none;
+  }
+
+  .install,
+  .tool.more {
+    transition: none;
+  }
+}
