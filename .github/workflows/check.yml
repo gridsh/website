@@ -1,0 +1,29 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Grid's main moves on its own; check the site against it every day too.
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  grid:
+    name: The site matches Grid's main branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ongrid-arch/grid
+          ref: main
+          path: grid
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-grid.mjs grid
