@@ -476,7 +476,7 @@ h2 {
 }
 
 .flow .key {
-  flex: 0 0 17ch;
+  flex: 0 0 20ch;
   color: var(--ink);
   font-weight: 600;
 }
