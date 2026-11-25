@@ -1,0 +1,69 @@
+# Grid
+
+> Grid (ongrid) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks against building-code figures, draws in 2D and 3D, and exports for CAD.
+
+Anyone can use it: homeowners, architects, builders, students. Grid has no window of its own. It runs inside the coding agent a person already uses (Claude Code, Codex, Cursor, VS Code, Copilot CLI or any agent that can read files and run commands), as the `grid` command and as a tool server with `grid_…` tools. Licence: Apache-2.0. Needs Node 22.
+
+## Status
+
+- Nothing is published to npm and there is no release yet. Build Grid from a clone of the repository.
+- Run the local build through the alias below, `node packages/cli/dist/grid.mjs` or, inside the clone, `npx --no grid`. Never plain `npx ongrid`: without `--no`, npx fetches a package of that name from the registry.
+
+## Set up
+
+```
+git clone https://github.com/ongrid-arch/grid.git
+cd grid
+npm ci
+npm run build
+alias grid="node $PWD/packages/cli/dist/grid.mjs"
+```
+
+To give an agent the tools, add the tool server from inside the clone:
+
+- Claude Code: `claude mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp`
+- Codex: `codex mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp`
+- Copilot CLI: `copilot mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp`
+
+## First plan
+
+1. `grid init my-home && cd my-home` makes a project folder with an empty `plan.json`.
+2. Write the rooms in `plan.rooms`: each room with its use and inside size, the doors and windows by the rooms they join.
+3. `grid write plan.rooms` works out the walls into `plan.json`, `grid check` checks it, and `grid draw --out plan.svg` draws it.
+4. `grid export --format dxf` saves a copy for CAD into `exports/` beside the plan (also `ifc`, `glb` or `obj`).
+
+```
+room living  "Living room" living  4.0 x 3.5 at 0,0
+room kitchen "Kitchen"     kitchen 2.5 x 3.5 east of living
+door front in living south, centred, 0.9 wide, opens in
+opening pass between living and kitchen, centred, 0.9 wide
+window w-kitchen in kitchen east, centred, 1.2 wide
+```
+
+## Rules for agents
+
+- Read the guide for agents before the first plan. The tool server also serves it as `grid://guide`, and the plan's JSON Schema as `grid://schema/plan`.
+- Keep what the person asked for with `grid_write_brief`, in their own words, before the first room.
+- Write plans rooms first with `grid_write_rooms` (`grid write`). To change one, read it back with `grid_describe as=rooms`, change the text and write it again. Room boundaries are derived: never edit them by hand.
+- A room's size is to the inside faces of its walls, unless its line says `centre` or `outside`.
+- The plan file is stored in metres. Show the person their own units and record them with a display line (`display m`, `display ft-in`).
+- Plan checks are general guidance, not the person's local rules. Never present a passing check as code approval.
+- Write "Grid" in sentences and `ongrid` in code.
+
+## Docs
+
+- [Guide for agents](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/agent-guide.md): read first. Rooms first, the raw-wall form, and answers to what agents ask.
+- [README](https://raw.githubusercontent.com/ongrid-arch/grid/main/README.md): what Grid is, quick start, layout and the full documentation table.
+- [Rooms first](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/rooms-first.md): the whole rooms language.
+- [Conventions](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/conventions.md): wall thickness, where an opening sits, room boundaries, coordinates and floors.
+- [Commands](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/commands.md): every `grid` command and option.
+- [Tool server](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/tool-server.md): every `grid_…` tool.
+- [Plan file](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/plan-file.md): every part a plan may hold and what each check code means.
+- [Samples](https://github.com/ongrid-arch/grid/tree/main/docs/samples): a flat, a two-storey house and an open-plan home, as rooms text and plan files.
+
+## Optional
+
+- [AGENTS.md](https://raw.githubusercontent.com/ongrid-arch/grid/main/AGENTS.md): for changing Grid itself, not for using it.
+- [Plan schema source](https://raw.githubusercontent.com/ongrid-arch/grid/main/packages/floorplan/src/types/floorplan.ts): the TypeScript types, about 140 KB.
+- [Changelog](https://raw.githubusercontent.com/ongrid-arch/grid/main/CHANGELOG.md)
+- [Repository](https://github.com/ongrid-arch/grid) and [issues](https://github.com/ongrid-arch/grid/issues)

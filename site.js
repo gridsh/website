@@ -88,4 +88,53 @@
     more.hidden = true
   })
 
+  // ── Agent page: copy the whole llms.txt ────────────────────
+  for (const actions of document.querySelectorAll('[data-copy-file]')) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    const hint = document.createElement('span')
+    hint.setAttribute('aria-live', 'polite')
+    hint.textContent = 'Copy'
+    button.append(hint)
+    actions.append(button)
+    let resetHint = 0
+    button.addEventListener('click', async () => {
+      let done = false
+      try {
+        const response = await fetch(actions.dataset.copyFile)
+        if (response.ok) done = await copy(await response.text())
+      } catch {
+        // Opened from disk or offline: the Raw link still works.
+      }
+      if (!hint) return
+      hint.textContent = done ? 'Copied' : 'Open Raw'
+      button.toggleAttribute('data-copied', done)
+      clearTimeout(resetHint)
+      resetHint = setTimeout(() => {
+        hint.textContent = 'Copy'
+        button.removeAttribute('data-copied')
+      }, 1600)
+    })
+  }
+
+  // ── GitHub link: the repository's live star count ─────────
+  // The page shows the owner's name until GitHub answers, and keeps it if GitHub doesn't.
+  const tails = document.querySelectorAll('a[href="https://github.com/ongrid-arch/grid"] .tail')
+  if (tails.length) {
+    fetch('https://api.github.com/repos/ongrid-arch/grid')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((repo) => {
+        const stars = repo?.stargazers_count
+        if (typeof stars !== 'number') return
+        const count =
+          stars >= 1000 ? `${(stars / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(stars)
+        for (const tail of tails) {
+          tail.textContent = `${count} ${stars === 1 ? 'star' : 'stars'}`
+          tail.title = `${stars} ${stars === 1 ? 'star' : 'stars'} on GitHub`
+        }
+      })
+      .catch(() => {
+        // Offline or rate-limited: the owner's name stays.
+      })
+  }
 })()

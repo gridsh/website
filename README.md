@@ -10,7 +10,9 @@ It is a static page with no build step.
 | `index.html` | The page |
 | `styles.css` | Layout and the three themes: light (the default), blueprint and dark |
 | `scene.js` | The animated figure: a building that rises from its floor plan |
-| `site.js` | The theme switch, the copy buttons and the compatibility chips |
+| `site.js` | The theme switch, the copy buttons, the compatibility chips and the GitHub star count |
+| `agents/index.html` | The page for AI agents: the same text as `llms.txt`, set as a file. Change both together |
+| `llms.txt` | Grid for agents, as plain Markdown |
 | `favicon.svg` | The icon |
 
 ## Preview

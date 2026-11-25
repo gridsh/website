@@ -3,17 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Grid | Floor plans and plan checks for architects</title>
+    <title>Grid | Floor plans for AI agents</title>
     <meta
       name="description"
-      content="Grid is a toolkit for designing and checking floor plans by describing them to an AI agent. One plan file, drawn in 2D and 3D, checked, and exported to CAD."
+      content="Grid is a floor-plan toolkit built for AI agents. Describe a home or a building to your agent and it draws, measures, checks and changes the plan: one plan file, drawn in 2D and 3D, checked, and exported to CAD."
     />
         <meta property="og:title" content="Grid" />
     <meta
       property="og:description"
-      content="The floor-plan toolkit for describing a plan and drawing it right."
+      content="The floor-plan toolkit your AI agent uses to draw, check and change a plan."
     />
     <meta property="og:type" content="website" />
+    <!-- AI agents: Grid's page for you is agents/, and the same text is at llms.txt. -->
+    <link rel="alternate" type="text/markdown" href="llms.txt" title="Grid for agents, as Markdown" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
     <!-- Applies a saved theme before the first paint, so the page never flashes. -->
@@ -30,7 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <div class="grid-fade" aria-hidden="true"></div>
@@ -38,21 +40,24 @@
       <div class="col">
         <header class="head">
           <nav class="head-nav" aria-label="Main">
-            <a class="name" href="./" aria-label="Grid, home">
-              <svg class="wordmark" viewBox="0 0 26 7" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M1 0h3v1h-3zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM1 6h3v1h-3zM7 0h4v1h-4zM7 1h1v1h-1zM11 1h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM7 3h4v1h-4zM7 4h1v1h-1zM9 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM14 0h5v1h-5zM16 1h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM14 6h5v1h-5zM21 0h4v1h-4zM21 1h1v1h-1zM25 1h1v1h-1zM21 2h1v1h-1zM25 2h1v1h-1zM21 3h1v1h-1zM25 3h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM21 6h4v1h-4z"
-                />
-              </svg>
-            </a>
+            <span class="brand">
+              <a class="name" href="index.html" aria-label="Grid, home">
+                <svg class="wordmark" viewBox="0 0 26 7" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M1 0h3v1h-3zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM1 6h3v1h-3zM7 0h4v1h-4zM7 1h1v1h-1zM11 1h1v1h-1zM7 2h1v1h-1zM11 2h1v1h-1zM7 3h4v1h-4zM7 4h1v1h-1zM9 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM14 0h5v1h-5zM16 1h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM14 6h5v1h-5zM21 0h4v1h-4zM21 1h1v1h-1zM25 1h1v1h-1zM21 2h1v1h-1zM25 2h1v1h-1zM21 3h1v1h-1zM25 3h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM21 5h1v1h-1zM25 5h1v1h-1zM21 6h4v1h-4z"
+                  />
+                </svg>
+              </a>
+              <span class="reader-switch" role="group" aria-label="Read this page as">
+                <a href="index.html" aria-current="page"><svg class="glyph" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 0h3v3h-3zM1 4h5v1h-5zM0 5h7v2h-7z"/></svg>For humans</a>
+                <a href="agents/index.html" title="Grid's page for AI agents, also at llms.txt"><svg class="glyph" viewBox="0 0 7 7" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 1h1v1h-1zM1 2h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1zM0 5h1v1h-1zM3 5h4v1h-4z"/></svg>For agents</a>
+              </span>
+            </span>
             <span class="links">
               <a class="ref" href="https://github.com/ongrid-arch/grid#readme">README</a>
               <a class="ref" href="#usage">USAGE</a>
               <a class="ref" href="#packages">PACKAGES</a>
-              <a class="ref" href="https://github.com/ongrid-arch/grid/blob/main/AGENTS.md"
-                >AGENTS <span class="ext" aria-hidden="true">↗</span></a
-              >
               <a class="ref" href="https://github.com/ongrid-arch/grid"
                 >GITHUB <span class="ext" aria-hidden="true">/</span>
                 <span class="tail">ongrid-arch</span></a
@@ -63,7 +68,7 @@
 
         <main class="man">
           <h1 class="page-title">
-            The floor-plan toolkit for <em>describing a plan</em> and <em>drawing it right</em>
+            The floor-plan toolkit <em>your AI agent</em> uses to <em>draw, check and change</em> a plan
           </h1>
 
           <figure class="strip">
@@ -78,28 +83,30 @@
           <section>
             <h2>Synopsis</h2>
             <p class="body">
-              Grid is a toolkit for designing and checking floor plans by describing them to an AI
-              agent.
+              Grid is a floor-plan toolkit built for AI agents. Describe a home or a building to
+              your agent and it draws, measures, checks and changes the plan with Grid. Anyone can
+              use it: homeowners, architects, builders, students.
             </p>
             <p class="body">
-              With Grid, a plan lives in one structured file: walls, rooms and openings, in metres.
-              Your agent writes it. A geometry core reads it, validates it, draws it in 2D and 3D,
-              and feeds the exporters, so what you see, what gets checked and what you take into
-              CAD all come from the same file.
+              A plan lives in one structured file: walls, rooms and openings. It is stored in metres
+              and shown in your own units: metres, centimetres, millimetres, or feet and inches. A
+              geometry core reads it, validates it, draws it in 2D and 3D, and feeds the exporters,
+              so what you see, what gets checked and what you take into CAD all come from the same
+              file.
             </p>
             <p class="body">
-              In essence, Grid helps you
-              <a class="hi" href="#workflow">describe a plan and get it drawn right</a>.
+              In essence, Grid gives your agent what it needs to
+              <a class="hi" href="#workflow">draw, check and change a plan</a>.
             </p>
           </section>
 
           <section>
             <h2>Status</h2>
             <p class="body">
-              Grid is being set up in the open. Today it holds
-              <strong>four packages</strong>, <strong>2,044 passing tests</strong> and exports in
-              <strong>four formats</strong>. Nothing is published yet, and the licence has not been
-              chosen.
+              Grid is being set up in the open. Its <strong>four packages</strong> hold working code
+              with tests, and it exports in <strong>four formats</strong>. Nothing is published to
+              npm yet and there is no release to install. Grid is licensed under
+              <strong>Apache-2.0</strong>.
             </p>
           </section>
 
@@ -120,8 +127,8 @@
               </button>
             </div>
             <p class="body note">
-              There is no release to install yet. Clone it, then run <span class="kbd">npm install</span>
-              and <span class="kbd">npm test</span>. Grid needs Node 22.
+              There is no release to install yet. Clone it, then run <span class="kbd">npm ci</span>
+              and <span class="kbd">npm run build</span> inside it. Grid needs Node 22.
             </p>
           </section>
 
@@ -129,21 +136,20 @@
             <h2>Usage</h2>
             <p class="body">
               Grid has no window of its own. You use it from the coding agent you already have:
-              open the cloned folder in it, then ask for a plan in plain words.
+              inside the cloned folder, give your agent Grid's tools, then ask for a plan in plain
+              words.
             </p>
             <div class="body install-box">
               <div class="pm-row" role="group" aria-label="Your agent">
-                <button type="button" class="pm" data-cmd="claude" aria-pressed="true">Claude Code</button>
+                <button type="button" class="pm" data-cmd="claude mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp" aria-pressed="true">Claude Code</button>
                 <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="codex" aria-pressed="false">Codex</button>
+                <button type="button" class="pm" data-cmd="codex mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp" aria-pressed="false">Codex</button>
                 <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="cursor ." aria-pressed="false">Cursor</button>
-                <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="kimi" aria-pressed="false">Kimi</button>
+                <button type="button" class="pm" data-cmd="copilot mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp" aria-pressed="false">Copilot CLI</button>
               </div>
               <button type="button" class="install" data-copy aria-label="Copy the command">
                 <span class="prompt" aria-hidden="true">$</span>
-                <span class="cmd" data-cmd-text>claude</span>
+                <span class="cmd" data-cmd-text>claude mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp</span>
                 <span class="hint" data-copy-hint aria-live="polite">Copy</span>
               </button>
             </div>
@@ -151,15 +157,16 @@
               <div class="pm-row"><span class="pm-label">Then paste this</span></div>
               <button type="button" class="install prose" data-copy aria-label="Copy the prompt">
                 <span class="prompt" aria-hidden="true">&gt;</span>
-                <span class="cmd" data-cmd-text>Read AGENTS.md and the plan schema in packages/core/src/types/floorplan.ts. Then write floor-plan.json for a two-bedroom flat of about 70 m², in metres. Validate it with the geometry core, tell me what the plan checks report, and save a copy as DXF.</span>
+                <span class="cmd" data-cmd-text>Read Grid's guide for agents first. Then write a plan for a two-bedroom flat of about 70 m², rooms first. Check it, tell me what the checks report, and export a copy as DXF.</span>
                 <span class="hint" data-copy-hint aria-live="polite">Copy</span>
               </button>
             </div>
             <p class="body note">
               Change the middle sentence to your own building, then keep going in plain words:
-              move a wall, add a door, add a floor. Any agent that can read files and run commands
-              works the same way. The <span class="kbd">grid</span> command that will wrap these
-              steps is not built yet.
+              move a wall, add a door, add a floor. The same steps also run as commands:
+              <span class="kbd">grid init</span>, <span class="kbd">grid write</span>,
+              <span class="kbd">grid check</span>, <span class="kbd">grid draw</span> and
+              <span class="kbd">grid export</span>.
             </p>
           </section>
 
@@ -170,7 +177,9 @@
                 <span class="tool">Claude Code</span>
                 <span class="tool">Codex</span>
                 <span class="tool">Cursor</span>
-                <span class="tool">Kimi</span>
+                <span class="tool">VS Code</span>
+                <span class="tool">Copilot CLI</span>
+                <span class="tool">Claude desktop</span>
                 <span class="tool extra" style="--i: 0" hidden>DXF · AutoCAD</span>
                 <span class="tool extra" style="--i: 1" hidden>IFC · Revit, SketchUp Pro</span>
                 <span class="tool extra" style="--i: 2" hidden>GLB · 3D tools</span>
@@ -187,11 +196,11 @@
             <div class="flow">
               <div class="row">
                 <span class="key"><i>01/</i>describe</span>
-                <span class="what">tell your agent what to draw, in plain words</span>
+                <span class="what">tell your agent what you want, in plain words and your own units</span>
               </div>
               <div class="row">
-                <span class="key"><i>02/</i>draw</span>
-                <span class="what">the agent writes floor-plan.json: walls, rooms, openings</span>
+                <span class="key"><i>02/</i>write</span>
+                <span class="what">the agent writes the rooms, and Grid works out the walls into plan.json</span>
               </div>
               <div class="row">
                 <span class="key"><i>03/</i>preview</span>
@@ -211,21 +220,21 @@
           <section id="packages">
             <h2>Packages</h2>
             <div class="flow">
-              <a class="row" href="https://github.com/ongrid-arch/grid/tree/main/packages/core">
-                <span class="key"><i>packages/</i>core</span>
+              <a class="row" href="https://github.com/ongrid-arch/grid/tree/main/packages/floorplan">
+                <span class="key"><i>packages/</i>floorplan</span>
                 <span class="what">plan schema, geometry, validation, plan checks and exporters</span>
               </a>
               <a class="row" href="https://github.com/ongrid-arch/grid/tree/main/packages/rules">
                 <span class="key"><i>packages/</i>rules</span>
-                <span class="what">checks that apply figures from building codes</span>
+                <span class="what">checks that apply figures from building codes, each with its source</span>
               </a>
               <a class="row" href="https://github.com/ongrid-arch/grid/tree/main/packages/viewer">
                 <span class="key"><i>packages/</i>viewer</span>
-                <span class="what">2D and 3D views of a plan</span>
+                <span class="what">2D and 3D views of a plan, as SVG pictures and 3D stills</span>
               </a>
               <a class="row" href="https://github.com/ongrid-arch/grid/tree/main/packages/cli">
                 <span class="key"><i>packages/</i>cli</span>
-                <span class="what">the preview server, CAD program lookup and export helpers</span>
+                <span class="what">the grid command, the preview page and the tool server agents use</span>
               </a>
             </div>
           </section>
@@ -235,7 +244,7 @@
             <p class="body">
               <a href="https://github.com/ongrid-arch/grid">GitHub</a><span class="sep">·</span
               ><a href="https://github.com/ongrid-arch/grid#readme">Readme</a
-              ><span class="sep">·</span><span>2,044 tests</span><span class="sep">·</span
+              ><span class="sep">·</span><span>Apache-2.0</span><span class="sep">·</span
               ><span>no release yet</span>
             </p>
           </section>
@@ -248,13 +257,13 @@
               <ul>
                 <li><a href="https://github.com/ongrid-arch/grid#readme" data-external>Readme</a></li>
                 <li><a href="https://github.com/ongrid-arch/grid/blob/main/AGENTS.md" data-external>Agent notes</a></li>
-                <li><a href="https://github.com/ongrid-arch/grid/blob/main/LICENSE-PENDING.md" data-external>Licence</a></li>
+                <li><a href="https://github.com/ongrid-arch/grid/blob/main/LICENSE" data-external>Licence</a></li>
               </ul>
             </div>
             <div class="foot-row">
               <div class="foot-label">Packages</div>
               <ul>
-                <li><a href="https://github.com/ongrid-arch/grid/tree/main/packages/core" data-external>Core</a></li>
+                <li><a href="https://github.com/ongrid-arch/grid/tree/main/packages/floorplan" data-external>Floorplan</a></li>
                 <li><a href="https://github.com/ongrid-arch/grid/tree/main/packages/rules" data-external>Rules</a></li>
                 <li><a href="https://github.com/ongrid-arch/grid/tree/main/packages/viewer" data-external>Viewer</a></li>
                 <li><a href="https://github.com/ongrid-arch/grid/tree/main/packages/cli" data-external>CLI</a></li>
@@ -280,7 +289,7 @@
 
     <div class="grain" aria-hidden="true"></div>
 
-    <script src="scene.js?v=3" defer></script>
-    <script src="site.js?v=3" defer></script>
+    <script src="scene.js?v=4" defer></script>
+    <script src="site.js?v=4" defer></script>
   </body>
 </html>

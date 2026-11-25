@@ -12,6 +12,7 @@
   --accent-strong: #1b55b3;
   --accent-minor: #6b9be0;
   --accent-border: #b7cdee;
+  --md-mark: #8193ad;
   --grid-line: rgba(47, 111, 208, 0.2);
   --grain-blend: multiply;
   --grain-opacity: 0.1;
@@ -29,6 +30,7 @@
   --accent-strong: #b5d3ff;
   --accent-minor: #7fa9e6;
   --accent-border: #35619c;
+  --md-mark: #7d9fd0;
   --grid-line: rgba(143, 188, 255, 0.16);
   --grain-blend: screen;
   --grain-opacity: 0.05;
@@ -46,6 +48,7 @@
   --accent-strong: #8ab6f5;
   --accent-minor: #6d9ee6;
   --accent-border: #233f6b;
+  --md-mark: #6a7a92;
   --grid-line: rgba(109, 158, 230, 0.17);
   --grain-blend: screen;
   --grain-opacity: 0.055;
@@ -130,6 +133,7 @@ button {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
+  gap: 0.6rem 3ch;
 }
 
 a.name {
@@ -180,6 +184,91 @@ a.ref .ext {
 a.ref .tail {
   color: var(--accent-strong);
   text-transform: none;
+}
+
+/* ── Reader switch: the same site, read as a human or an agent ─
+   It sits beside the wordmark and speaks its language: 7 by 7 pixel glyphs drawn
+   like the letters, and the lifted block with its offset shadow the copy boxes use. */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4ch;
+}
+
+.reader-switch {
+  display: inline-flex;
+  gap: 0.45rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Each side is a key, set like the compatibility chips. */
+.reader-switch a {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9ch;
+  padding: 0.32rem 1.3ch 0.28rem 1.1ch;
+  border: 1px solid var(--hairline);
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.reader-switch .glyph {
+  width: 0.78em;
+  height: 0.78em;
+  flex: none;
+  shape-rendering: crispEdges;
+  color: var(--accent-minor);
+  transition: color 0.15s ease;
+}
+
+/* The side you are on is pressed: filled, flat. */
+.reader-switch a[aria-current='page'],
+.reader-switch a[aria-current='page'] .glyph {
+  color: var(--bg);
+}
+
+.reader-switch a[aria-current='page'] {
+  border-color: var(--accent-strong);
+}
+
+.reader-switch a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--accent-strong);
+}
+
+/* The other side lifts on hover, with the offset shadow the copy boxes use. */
+@media (hover: hover) {
+  .reader-switch a:not([aria-current='page']):hover {
+    border-color: var(--accent);
+    background-color: var(--bg);
+    color: var(--accent-strong);
+    transform: translate(-3px, -3px);
+    box-shadow: 3px 3px 0 var(--accent-border);
+  }
+
+  .reader-switch a:not([aria-current='page']):hover .glyph {
+    color: var(--accent-strong);
+  }
+}
+
+.reader-switch a:not([aria-current='page']):active {
+  transform: none;
+  box-shadow: none;
 }
 
 /* ── Title and figure ───────────────────────────────────── */
@@ -476,7 +565,7 @@ h2 {
 }
 
 .flow .key {
-  flex: 0 0 17ch;
+  flex: 0 0 20ch;
   color: var(--ink);
   font-weight: 600;
 }
@@ -498,6 +587,233 @@ h2 {
 
 .flow a.row:hover .key {
   color: var(--accent-strong);
+}
+
+/* ── Agent page: llms.txt set as a file, its Markdown showing ─
+   The # and ## marks, link targets and fences are drawn by CSS with empty alt text,
+   so a reader that takes the page's text gets clean headings and links. */
+
+.agent-note {
+  max-width: 62ch;
+  margin-bottom: 1.4rem;
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+}
+
+.agent-note a,
+.md a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--md-mark);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.agent-note a:hover,
+.md a:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.file {
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+}
+
+.file-bar {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 2ch;
+  padding: 0.65rem 1.8ch 0.6rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.file-name {
+  color: var(--accent-strong);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+
+.file-meta {
+  color: var(--ink-dim);
+  opacity: 0.8;
+}
+
+.file-actions {
+  display: flex;
+  gap: 2ch;
+  margin-left: auto;
+}
+
+.file-actions a,
+.file-actions button {
+  padding: 0;
+  color: var(--ink-dim);
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.file-actions a:hover,
+.file-actions button:hover,
+.file-actions button[data-copied] {
+  color: var(--accent-strong);
+}
+
+.md {
+  padding: 1.6rem 3ch 1.8rem;
+  color: var(--ink-dim);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.md > * + * {
+  margin-top: 0.85rem;
+}
+
+.md h1,
+.md h2 {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.md h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.md h2 {
+  margin-top: 2rem;
+  font-size: 0.95rem;
+  scroll-margin-top: 2rem;
+}
+
+.md h1::before,
+.md h2::before {
+  color: var(--md-mark);
+  font-weight: 400;
+}
+
+.md h1::before {
+  content: '# ' / '';
+}
+
+.md h2::before {
+  content: '## ' / '';
+}
+
+.md blockquote {
+  padding-left: 2ch;
+  border-left: 2px solid var(--accent);
+  color: var(--ink);
+}
+
+.md ul,
+.md ol {
+  list-style: none;
+}
+
+.md li {
+  position: relative;
+  padding-left: 3ch;
+}
+
+.md li + li {
+  margin-top: 0.4rem;
+}
+
+.md ul > li::before {
+  content: '-' / '';
+  position: absolute;
+  left: 0.6ch;
+  color: var(--md-mark);
+}
+
+.md ol {
+  counter-reset: step;
+}
+
+.md ol > li {
+  counter-increment: step;
+}
+
+.md ol > li::before {
+  content: counter(step) '.' / '';
+  position: absolute;
+  left: 0;
+  color: var(--md-mark);
+}
+
+.md code {
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.md :not(pre) > code::before,
+.md :not(pre) > code::after {
+  content: '`' / '';
+  color: var(--md-mark);
+  font-weight: 400;
+}
+
+.md pre {
+  padding: 0.9rem 2ch;
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.md pre code {
+  font-weight: 400;
+  overflow-wrap: normal;
+}
+
+/* A link shows its target in Markdown form, short and dim, after its words.
+   Inline-block keeps the underline on the words only. */
+.md .links-list a {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--md-mark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+.md .links-list a:hover {
+  text-decoration-color: var(--accent-strong);
+}
+
+.md .links-list a::before,
+.md .links-list a[data-md]::after {
+  display: inline-block;
+  color: var(--md-mark);
+  font-weight: 400;
+}
+
+.md .links-list a::before {
+  content: '[' / '';
+}
+
+.md .links-list a[data-md]::after {
+  content: '](' attr(data-md) ')' / '';
+  font-size: 0.86em;
+}
+
+.md strong {
+  color: var(--ink);
 }
 
 /* ── Footer ─────────────────────────────────────────────── */
@@ -746,7 +1062,8 @@ h2 {
   }
 
   .install,
-  .tool.more {
+  .tool.more,
+  .reader-switch a {
     transition: none;
   }
 }
