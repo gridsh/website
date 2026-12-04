@@ -1,6 +1,6 @@
 # Grid website
 
-The landing page for [Grid](https://github.com/ongrid-arch/grid): floor plans and plan
+The landing page for [Grid](https://github.com/ongrid-labs/grid-aec): floor plans and plan
 checks for architects.
 
 It is a static page with no build step.

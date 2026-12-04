@@ -12,8 +12,8 @@ Anyone can use it: homeowners, architects, builders, students. Grid has no windo
 ## Set up
 
 ```
-git clone https://github.com/ongrid-arch/grid.git
-cd grid
+git clone https://github.com/ongrid-labs/grid-aec.git
+cd grid-aec
 npm ci
 npm run build
 alias grid="node $PWD/packages/cli/dist/grid.mjs"
@@ -52,18 +52,18 @@ window w-kitchen in kitchen east, centred, 1.2 wide
 
 ## Docs
 
-- [Guide for agents](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/agent-guide.md): read first. Rooms first, the raw-wall form, and answers to what agents ask.
-- [README](https://raw.githubusercontent.com/ongrid-arch/grid/main/README.md): what Grid is, quick start, layout and the full documentation table.
-- [Rooms first](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/rooms-first.md): the whole rooms language.
-- [Conventions](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/conventions.md): wall thickness, where an opening sits, room boundaries, coordinates and floors.
-- [Commands](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/commands.md): every `grid` command and option.
-- [Tool server](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/tool-server.md): every `grid_…` tool.
-- [Plan file](https://raw.githubusercontent.com/ongrid-arch/grid/main/docs/plan-file.md): every part a plan may hold and what each check code means.
-- [Samples](https://github.com/ongrid-arch/grid/tree/main/docs/samples): a flat, a two-storey house and an open-plan home, as rooms text and plan files.
+- [Guide for agents](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/docs/agent-guide.md): read first. Rooms first, the raw-wall form, and answers to what agents ask.
+- [README](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/README.md): what Grid is, quick start, layout and the full documentation table.
+- [Rooms first](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/docs/rooms-first.md): the whole rooms language.
+- [Conventions](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/docs/conventions.md): wall thickness, where an opening sits, room boundaries, coordinates and floors.
+- [Commands](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/docs/commands.md): every `grid` command and option.
+- [Tool server](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/docs/tool-server.md): every `grid_…` tool.
+- [Plan file](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/docs/plan-file.md): every part a plan may hold and what each check code means.
+- [Samples](https://github.com/ongrid-labs/grid-aec/tree/main/docs/samples): a flat, a two-storey house and an open-plan home, as rooms text and plan files.
 
 ## Optional
 
-- [AGENTS.md](https://raw.githubusercontent.com/ongrid-arch/grid/main/AGENTS.md): for changing Grid itself, not for using it.
-- [Plan schema source](https://raw.githubusercontent.com/ongrid-arch/grid/main/packages/floorplan/src/types/floorplan.ts): the TypeScript types, about 140 KB.
-- [Changelog](https://raw.githubusercontent.com/ongrid-arch/grid/main/CHANGELOG.md)
-- [Repository](https://github.com/ongrid-arch/grid) and [issues](https://github.com/ongrid-arch/grid/issues)
+- [AGENTS.md](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/AGENTS.md): for changing Grid itself, not for using it.
+- [Plan schema source](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/packages/floorplan/src/types/floorplan.ts): the TypeScript types, about 140 KB.
+- [Changelog](https://raw.githubusercontent.com/ongrid-labs/grid-aec/main/CHANGELOG.md)
+- [Repository](https://github.com/ongrid-labs/grid-aec) and [issues](https://github.com/ongrid-labs/grid-aec/issues)

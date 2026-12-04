@@ -119,9 +119,9 @@
 
   // ── GitHub link: the repository's live star count ─────────
   // The page shows the owner's name until GitHub answers, and keeps it if GitHub doesn't.
-  const tails = document.querySelectorAll('a[href="https://github.com/ongrid-arch/grid"] .tail')
+  const tails = document.querySelectorAll('a[href="https://github.com/ongrid-labs/grid-aec"] .tail')
   if (tails.length) {
-    fetch('https://api.github.com/repos/ongrid-arch/grid')
+    fetch('https://api.github.com/repos/ongrid-labs/grid-aec')
       .then((response) => (response.ok ? response.json() : null))
       .then((repo) => {
         const stars = repo?.stargazers_count
