@@ -1,13 +1,13 @@
 # Grid
 
-> Grid (ongrid) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks against building-code figures, draws in 2D and 3D, and exports for CAD.
+> Grid (grid-aec) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks against building-code figures, draws in 2D and 3D, and exports for CAD.
 
 Anyone can use it: homeowners, architects, builders, students. Grid has no window of its own. It runs inside the coding agent a person already uses (Claude Code, Codex, Cursor, VS Code, Copilot CLI or any agent that can read files and run commands), as the `grid` command and as a tool server with `grid_…` tools. Licence: Apache-2.0. Needs Node 22.
 
 ## Status
 
 - Nothing is published to npm and there is no release yet. Build Grid from a clone of the repository.
-- Run the local build through the alias below, `node packages/cli/dist/grid.mjs` or, inside the clone, `npx --no grid`. Never plain `npx ongrid`: without `--no`, npx fetches a package of that name from the registry.
+- Run the local build through the alias below, `node packages/cli/dist/grid.mjs` or, inside the clone, `npx --no grid`. Never plain `npx grid-aec`: without `--no`, npx fetches a package of that name from the registry.
 
 ## Set up
 
@@ -48,7 +48,7 @@ window w-kitchen in kitchen east, centred, 1.2 wide
 - A room's size is to the inside faces of its walls, unless its line says `centre` or `outside`.
 - The plan file is stored in metres. Show the person their own units and record them with a display line (`display m`, `display ft-in`).
 - Plan checks are general guidance, not the person's local rules. Never present a passing check as code approval.
-- Write "Grid" in sentences and `ongrid` in code.
+- Write "Grid" in sentences and `grid-aec` in code.
 
 ## Docs
 
