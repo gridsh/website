@@ -103,32 +103,31 @@
           <section>
             <h2>Status</h2>
             <p class="body">
-              Grid is being set up in the open. Its <strong>four packages</strong> hold working code
-              with tests, and it exports in <strong>four formats</strong>. Nothing is published to
-              npm yet and there is no release to install. Grid is licensed under
-              <strong>Apache-2.0</strong>.
+              Grid <a class="hi" href="https://github.com/gridsh/grid-aec/releases/tag/v0.1.1">0.1.1</a> is released. It is on npm as
+              <a class="hi" href="https://www.npmjs.com/package/grid-aec">grid-aec</a> and listed in the official MCP Registry.
+              Its <strong>four packages</strong> hold working code with tests, and it exports in
+              <strong>twelve formats</strong>. Grid is licensed under <strong>Apache-2.0</strong>.
             </p>
           </section>
 
           <section class="sec-start">
             <h2>Installation</h2>
             <div class="body install-box">
-              <div class="pm-row" role="group" aria-label="How to get the code">
-                <button type="button" class="pm" data-cmd="git clone https://github.com/gridsh/grid-aec.git" aria-pressed="true">Git</button>
+              <div class="pm-row" role="group" aria-label="How to get Grid">
+                <button type="button" class="pm" data-cmd="npm install -g grid-aec" aria-pressed="true">npm</button>
                 <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="git clone git@github.com:gridsh/grid-aec.git" aria-pressed="false">SSH</button>
-                <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="gh repo clone gridsh/grid-aec" aria-pressed="false">GH</button>
+                <button type="button" class="pm" data-cmd="git clone https://github.com/gridsh/grid-aec.git" aria-pressed="false">Git</button>
               </div>
               <button type="button" class="install" data-copy aria-label="Copy the command">
                 <span class="prompt" aria-hidden="true">$</span>
-                <span class="cmd" data-cmd-text>git clone https://github.com/gridsh/grid-aec.git</span>
+                <span class="cmd" data-cmd-text>npm install -g grid-aec</span>
                 <span class="hint" data-copy-hint aria-live="polite">Copy</span>
               </button>
             </div>
             <p class="body note">
-              There is no release to install yet. Clone it, then run <span class="kbd">npm ci</span>
-              and <span class="kbd">npm run build</span> inside it. Grid needs Node 22.
+              This installs the <span class="kbd">grid</span> command. Grid needs Node 22. From a
+              clone instead, run <span class="kbd">npm ci</span> and
+              <span class="kbd">npm run build</span> inside it.
             </p>
           </section>
 
@@ -136,20 +135,22 @@
             <h2>Usage</h2>
             <p class="body">
               Grid has no window of its own. You use it from the coding agent you already have:
-              inside the cloned folder, give your agent Grid's tools, then ask for a plan in plain
-              words.
+              give your agent Grid's tools with one line, then ask for a plan in plain words. The
+              line fetches Grid from npm, so there is nothing to install first.
             </p>
             <div class="body install-box">
               <div class="pm-row" role="group" aria-label="Your agent">
-                <button type="button" class="pm" data-cmd="claude mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp" aria-pressed="true">Claude Code</button>
+                <button type="button" class="pm" data-cmd="claude mcp add grid -- npx -y grid-aec mcp" aria-pressed="true">Claude Code</button>
                 <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="codex mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp" aria-pressed="false">Codex</button>
+                <button type="button" class="pm" data-cmd="codex mcp add grid -- npx -y grid-aec mcp" aria-pressed="false">Codex</button>
                 <span class="slash" aria-hidden="true">/</span>
-                <button type="button" class="pm" data-cmd="copilot mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp" aria-pressed="false">Copilot CLI</button>
+                <button type="button" class="pm" data-cmd="code --add-mcp '{&quot;name&quot;:&quot;grid&quot;,&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;grid-aec&quot;,&quot;mcp&quot;]}'" aria-pressed="false">VS Code</button>
+                <span class="slash" aria-hidden="true">/</span>
+                <button type="button" class="pm" data-cmd="copilot mcp add grid -- npx -y grid-aec mcp" aria-pressed="false">Copilot CLI</button>
               </div>
               <button type="button" class="install" data-copy aria-label="Copy the command">
                 <span class="prompt" aria-hidden="true">$</span>
-                <span class="cmd" data-cmd-text>claude mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp</span>
+                <span class="cmd" data-cmd-text>claude mcp add grid -- npx -y grid-aec mcp</span>
                 <span class="hint" data-copy-hint aria-live="polite">Copy</span>
               </button>
             </div>
@@ -184,8 +185,16 @@
                 <span class="tool extra" style="--i: 1" hidden>IFC · Revit, SketchUp Pro</span>
                 <span class="tool extra" style="--i: 2" hidden>GLB · 3D tools</span>
                 <span class="tool extra" style="--i: 3" hidden>OBJ · 3D tools</span>
+                <span class="tool extra" style="--i: 4" hidden>USDZ · phone AR</span>
+                <span class="tool extra" style="--i: 5" hidden>PDF · print</span>
+                <span class="tool extra" style="--i: 6" hidden>SVG · drawings</span>
+                <span class="tool extra" style="--i: 7" hidden>CSV · spreadsheets</span>
+                <span class="tool extra" style="--i: 8" hidden>XLSX · spreadsheets</span>
+                <span class="tool extra" style="--i: 9" hidden>GeoJSON · map data</span>
+                <span class="tool extra" style="--i: 10" hidden>JSON · plan data</span>
+                <span class="tool extra" style="--i: 11" hidden>Map · robots</span>
                 <button type="button" class="tool more" data-more aria-expanded="false">
-                  + 4 export formats
+                  + 12 export formats
                 </button>
               </div>
             </div>
@@ -243,9 +252,10 @@
             <h2>Links</h2>
             <p class="body">
               <a href="https://github.com/gridsh/grid-aec">GitHub</a><span class="sep">·</span
+              ><a href="https://www.npmjs.com/package/grid-aec">npm</a><span class="sep">·</span
               ><a href="https://github.com/gridsh/grid-aec#readme">Readme</a
               ><span class="sep">·</span><span>Apache-2.0</span><span class="sep">·</span
-              ><span>no release yet</span>
+              ><a href="https://github.com/gridsh/grid-aec/releases/tag/v0.1.1">0.1.1</a>
             </p>
           </section>
         </main>
@@ -256,6 +266,8 @@
               <div class="foot-label">Project</div>
               <ul>
                 <li><a href="https://github.com/gridsh/grid-aec#readme" data-external>Readme</a></li>
+                <li><a href="https://www.npmjs.com/package/grid-aec" data-external>npm</a></li>
+                <li><a href="https://github.com/gridsh/grid-aec/blob/main/CHANGELOG.md" data-external>Changelog</a></li>
                 <li><a href="https://github.com/gridsh/grid-aec/blob/main/AGENTS.md" data-external>Agent notes</a></li>
                 <li><a href="https://github.com/gridsh/grid-aec/blob/main/LICENSE" data-external>Licence</a></li>
               </ul>

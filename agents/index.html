@@ -6,7 +6,7 @@
     <title>Grid for agents | Floor plans for AI agents</title>
     <meta
       name="description"
-      content="Grid's page for AI agents: what Grid is (the floor-plan toolkit your AI agent uses to draw, check and change a plan), how to set it up from a clone, how to write a first plan, the rules to follow and where the docs are. Plain text, no scripts needed. The same text is at /llms.txt."
+      content="Grid's page for AI agents: what Grid is (the floor-plan toolkit your AI agent uses to draw, check and change a plan), how to set it up from npm, how to write a first plan, the rules to follow and where the docs are. Plain text, no scripts needed. The same text is at /llms.txt."
     />
     <meta property="og:title" content="Grid for agents" />
     <meta property="og:type" content="website" />
@@ -72,7 +72,7 @@
           <div class="file">
             <div class="file-bar">
               <span class="file-name">llms.txt</span>
-              <span class="file-meta">text/markdown · updated 2026-11-25</span>
+              <span class="file-meta">text/markdown · updated 2026-12-07</span>
               <!-- site.js adds a Copy button here, so readers without scripts never see it. -->
               <span class="file-actions" data-copy-file="../llms.txt">
                 <a href="../llms.txt">Raw</a>
@@ -95,35 +95,44 @@
               <h2 id="status">Status</h2>
               <ul>
                 <li>
-                  Nothing is published to npm and there is no release yet. Build Grid from a clone
-                  of the repository.
+                  Grid 0.1.1 is released: the package
+                  <a href="https://www.npmjs.com/package/grid-aec"><code>grid-aec</code></a> on npm, listed in the official MCP
+                  Registry as <code>io.github.gridsh/grid-aec</code>.
                 </li>
                 <li>
-                  Run the local build through the alias below,
-                  <code>node packages/cli/dist/grid.mjs</code> or, inside the clone,
-                  <code>npx --no grid</code>. Never plain <code>npx grid-aec</code>: without
-                  <code>--no</code>, npx fetches a package of that name from the registry.
+                  The <code>grid</code> and <code>grid-aec</code> commands do the same thing.
                 </li>
               </ul>
 
               <h2 id="set-up">Set up</h2>
-              <pre><code>git clone https://github.com/gridsh/grid-aec.git
-cd grid-aec
-npm ci
-npm run build
-alias grid="node $PWD/packages/cli/dist/grid.mjs"</code></pre>
-              <p>To give an agent the tools, add the tool server from inside the clone:</p>
+              <p>
+                To give an agent the tools, add the tool server. The line fetches Grid from npm, so
+                there is nothing to install first:
+              </p>
               <ul>
-                <li>Claude Code: <code>claude mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp</code></li>
-                <li>Codex: <code>codex mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp</code></li>
-                <li>Copilot CLI: <code>copilot mcp add grid -- node $PWD/packages/cli/dist/grid.mjs mcp</code></li>
+                <li>Claude Code: <code>claude mcp add grid -- npx -y grid-aec mcp</code></li>
+                <li>Codex: <code>codex mcp add grid -- npx -y grid-aec mcp</code></li>
+                <li>VS Code: <code>code --add-mcp '{"name":"grid","type":"stdio","command":"npx","args":["-y","grid-aec","mcp"]}'</code></li>
+                <li>Copilot CLI: <code>copilot mcp add grid -- npx -y grid-aec mcp</code></li>
+                <li>
+                  Any other agent that runs tools on the person's computer:
+                  <code>npx -y grid-aec mcp</code>
+                </li>
               </ul>
+              <p>To use the <code>grid</code> command as well:</p>
+              <pre><code>npm install -g grid-aec</code></pre>
+              <p>
+                Claude Code and Codex can also add Grid as a plugin with skills:
+                <code>/plugin marketplace add gridsh/grid-aec</code>, then
+                <code>/plugin install grid@grid</code> (Claude Code), or
+                <code>codex plugin marketplace add gridsh/grid-aec</code> (Codex).
+              </p>
 
               <h2 id="first-plan">First plan</h2>
               <ol>
                 <li>
-                  <code>grid init my-home &amp;&amp; cd my-home</code> makes a project folder with an
-                  empty <code>plan.json</code>.
+                  <code>grid init my-home &amp;&amp; cd my-home</code> makes a project folder with a
+                  starter <code>plan.json</code> of two rooms.
                 </li>
                 <li>
                   Write the rooms in <code>plan.rooms</code>: each room with its use and inside
@@ -136,8 +145,8 @@ alias grid="node $PWD/packages/cli/dist/grid.mjs"</code></pre>
                 </li>
                 <li>
                   <code>grid export --format dxf</code> saves a copy for CAD into
-                  <code>exports/</code> beside the plan (also <code>ifc</code>, <code>glb</code> or
-                  <code>obj</code>).
+                  <code>exports/</code> beside the plan (also <code>ifc</code>, <code>glb</code>,
+                  <code>obj</code> and eight more, listed in Commands).
                 </li>
               </ol>
               <pre><code>room living  "Living room" living  4.0 x 3.5 at 0,0
@@ -193,6 +202,11 @@ window w-kitchen in kitchen east, centred, 1.2 wide</code></pre>
                   the whole rooms language.
                 </li>
                 <li>
+                  <a href="https://raw.githubusercontent.com/gridsh/grid-aec/main/docs/recipes.md" data-md="docs/recipes.md">Recipes</a>:
+                  start from a task: a flat for a listing, a house over three floors, a shop with
+                  zones, a plot with a building on it.
+                </li>
+                <li>
                   <a href="https://raw.githubusercontent.com/gridsh/grid-aec/main/docs/conventions.md" data-md="docs/conventions.md">Conventions</a>:
                   wall thickness, where an opening sits, room boundaries, coordinates and floors.
                 </li>
@@ -209,6 +223,10 @@ window w-kitchen in kitchen east, centred, 1.2 wide</code></pre>
                   every part a plan may hold and what each check code means.
                 </li>
                 <li>
+                  <a href="https://raw.githubusercontent.com/gridsh/grid-aec/main/docs/from-code.md" data-md="docs/from-code.md">From code</a>:
+                  using Grid from a program, in Node or Python.
+                </li>
+                <li>
                   <a href="https://github.com/gridsh/grid-aec/tree/main/docs/samples" data-md="docs/samples/">Samples</a>:
                   a flat, a two-storey house and an open-plan home, as rooms text and plan files.
                 </li>
@@ -222,10 +240,13 @@ window w-kitchen in kitchen east, centred, 1.2 wide</code></pre>
                 </li>
                 <li>
                   <a href="https://raw.githubusercontent.com/gridsh/grid-aec/main/packages/floorplan/src/types/floorplan.ts" data-md="packages/floorplan/src/types/floorplan.ts">Plan schema source</a>:
-                  the TypeScript types, about 140 KB.
+                  the TypeScript types, about 260 KB.
                 </li>
                 <li>
                   <a href="https://raw.githubusercontent.com/gridsh/grid-aec/main/CHANGELOG.md" data-md="CHANGELOG.md">Changelog</a>
+                </li>
+                <li>
+                  <a href="https://www.npmjs.com/package/grid-aec" data-md="npmjs.com/package/grid-aec">npm package</a>
                 </li>
                 <li>
                   <a href="https://github.com/gridsh/grid-aec" data-md="github.com/gridsh/grid-aec">Repository</a> and
