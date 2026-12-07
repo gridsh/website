@@ -22,7 +22,7 @@
     <script>
       try {
         var t = localStorage.getItem('grid.theme')
-        if (t === 'blue' || t === 'dark') document.documentElement.dataset.theme = t
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
       } catch (e) {}
     </script>
 
@@ -32,7 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <div class="grid-fade" aria-hidden="true"></div>
@@ -74,8 +74,8 @@
           <figure class="strip">
             <canvas data-fig="tower" role="img" aria-label="A residential building, drawn as a schematic that builds itself"></canvas>
             <figcaption>
-              <button type="button" data-fig-redraw title="Draw another one">
-                Fig. 1 / Building <b data-fig-readout>—</b>
+              <button type="button" data-fig-redraw title="Draw another street">
+                Fig. 1 / Street <b data-fig-readout>—</b>
               </button>
             </figcaption>
           </figure>
@@ -292,7 +292,7 @@
           <div class="foot-base">
             <span>© 2026 Grid</span>
             <button type="button" class="theme-cycle" data-theme-cycle title="Change theme">
-              Theme <span data-mode>Light</span>
+              Theme <span data-mode>Blueprint</span>
             </button>
           </div>
         </footer>
@@ -301,7 +301,7 @@
 
     <div class="grain" aria-hidden="true"></div>
 
-    <script src="scene.js?v=4" defer></script>
-    <script src="site.js?v=4" defer></script>
+    <script src="scene.js?v=5" defer></script>
+    <script src="site.js?v=5" defer></script>
   </body>
 </html>

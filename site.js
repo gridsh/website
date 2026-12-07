@@ -1,27 +1,27 @@
 /* Page behavior: the theme switch, the command boxes, the extra compatibility chips. */
 (() => {
-  // ── Theme: Light → Blueprint → Dark ───────────────────────
+  // ── Theme: Blueprint → Light → Dark ───────────────────────
   const root = document.documentElement
   const cycle = document.querySelector('[data-theme-cycle]')
-  const themes = { light: 'Light', blue: 'Blueprint', dark: 'Dark' }
+  const themes = { blue: 'Blueprint', light: 'Light', dark: 'Dark' }
   const modes = Object.keys(themes)
 
   const savedTheme = () => {
     try {
       const saved = localStorage.getItem('grid.theme')
-      return modes.includes(saved) ? saved : 'light'
+      return modes.includes(saved) ? saved : 'blue'
     } catch {
-      return 'light'
+      return 'blue'
     }
   }
 
   const applyTheme = (mode) => {
-    if (mode === 'light') delete root.dataset.theme
+    if (mode === 'blue') delete root.dataset.theme
     else root.dataset.theme = mode
     const label = cycle?.querySelector('[data-mode]')
     if (label) label.textContent = themes[mode]
     try {
-      if (mode === 'light') localStorage.removeItem('grid.theme')
+      if (mode === 'blue') localStorage.removeItem('grid.theme')
       else localStorage.setItem('grid.theme', mode)
     } catch {
       // The theme still applies; it just won't be remembered.

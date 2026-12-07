@@ -1,25 +1,8 @@
 /* Grid site. One page, set like a manual page: mono type, a label column, hairlines.
-   Three themes, light by default: cool drafting paper, blueprint blue, warm black. */
+   Three themes, blueprint by default: blueprint blue, white drafting paper, warm black. */
 
+/* Blueprint, the default: white lines on blue. */
 :root {
-  --bg: #eef2f7;
-  --bg-glow: #f9fbfd;
-  --ink: #18263a;
-  --ink-dim: #566980;
-  --hairline: rgba(24, 48, 90, 0.22);
-  --frame-line: rgba(24, 48, 90, 0.14);
-  --accent: #2f6fd0;
-  --accent-strong: #1b55b3;
-  --accent-minor: #6b9be0;
-  --accent-border: #b7cdee;
-  --md-mark: #8193ad;
-  --grid-line: rgba(47, 111, 208, 0.2);
-  --grain-blend: multiply;
-  --grain-opacity: 0.1;
-}
-
-/* Blueprint: white lines on blue. */
-:root[data-theme='blue'] {
   --bg: #0c2a52;
   --bg-glow: #123a6e;
   --ink: #eef4fc;
@@ -34,6 +17,24 @@
   --grid-line: rgba(143, 188, 255, 0.16);
   --grain-blend: screen;
   --grain-opacity: 0.05;
+}
+
+/* Light: blue lines on white drafting paper. */
+:root[data-theme='light'] {
+  --bg: #fafaf9;
+  --bg-glow: #ffffff;
+  --ink: #18263a;
+  --ink-dim: #566980;
+  --hairline: rgba(24, 48, 90, 0.22);
+  --frame-line: rgba(24, 48, 90, 0.14);
+  --accent: #2f6fd0;
+  --accent-strong: #1b55b3;
+  --accent-minor: #6b9be0;
+  --accent-border: #b7cdee;
+  --md-mark: #8193ad;
+  --grid-line: rgba(47, 111, 208, 0.2);
+  --grain-blend: multiply;
+  --grain-opacity: 0.1;
 }
 
 /* Dark: warm black, with the same blue for accents. */
@@ -286,16 +287,15 @@ a.ref .tail {
 .strip {
   position: relative;
   border-bottom: 1px solid var(--hairline);
-  /* Room for the caption under the line, and air before the first section. */
-  margin-bottom: 3rem;
+  margin-bottom: 1.1rem;
 }
 
 .strip canvas {
   display: block;
   width: 100%;
   /* The height is set by plan.js, from the width. This holds the space before it runs. */
-  aspect-ratio: 2.4;
-  min-height: 240px;
+  aspect-ratio: 2.9;
+  min-height: 210px;
   cursor: pointer;
 }
 
