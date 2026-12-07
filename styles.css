@@ -397,6 +397,8 @@ h2 {
 
 .pm-row {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
   align-items: baseline;
   padding: 0.65rem 1.8ch 0.6rem;
   border-bottom: 1px solid var(--hairline);
@@ -471,6 +473,15 @@ h2 {
 .install[data-copied] .hint {
   color: var(--accent-strong);
   opacity: 1;
+}
+
+/* Where a settings file goes, for the agents that take one in place of a command. */
+.cmd-note {
+  margin: 0;
+  padding: 0.75rem 1.8ch 0;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
 }
 
 /* A second box under the first, and a box that holds a prompt, not a command. */

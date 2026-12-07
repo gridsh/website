@@ -1,8 +1,8 @@
 # Grid
 
-> Grid (grid-aec) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks against building-code figures, draws in 2D and 3D, and exports for CAD.
+> Grid (grid-aec) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks, draws in 2D and 3D, and exports for CAD.
 
-Anyone can use it: homeowners, architects, builders, students. Grid has no window of its own. It runs inside the coding agent a person already uses (Claude Code, Codex, Cursor, VS Code, Copilot CLI or any agent that can read files and run commands), as the `grid` command and as a tool server with `grid_…` tools. Licence: Apache-2.0. Needs Node 22.
+Anyone can use it: homeowners, architects, builders, students. Grid has no window of its own. It runs inside the coding agent a person already uses (Claude Code, Codex, Cursor, VS Code, Copilot CLI or any agent that can read files and run commands), as the `grid` command and as a tool server with `grid_…` tools. Licence: Apache-2.0. Needs Node 22 or later.
 
 ## Status
 
@@ -11,13 +11,14 @@ Anyone can use it: homeowners, architects, builders, students. Grid has no windo
 
 ## Set up
 
-To give an agent the tools, add the tool server. The line fetches Grid from npm, so there is nothing to install first:
+To give an agent the tools, add the tool server. Each way fetches Grid from npm, so all it needs first is Node 22 or later:
 
 - Claude Code: `claude mcp add grid -- npx -y grid-aec mcp`
 - Codex: `codex mcp add grid -- npx -y grid-aec mcp`
+- Cursor: put `{"mcpServers":{"grid":{"command":"npx","args":["-y","grid-aec","mcp"]}}}` in `.cursor/mcp.json` in the project, or in `~/.cursor/mcp.json` for every project. If the file already lists other servers, add only the `grid` part.
 - VS Code: `code --add-mcp '{"name":"grid","type":"stdio","command":"npx","args":["-y","grid-aec","mcp"]}'`
 - Copilot CLI: `copilot mcp add grid -- npx -y grid-aec mcp`
-- Any other agent that runs tools on the person's computer: `npx -y grid-aec mcp`
+- Any other AI app on the person's computer that supports MCP, whichever model it uses: add `{"mcpServers":{"grid":{"command":"npx","args":["-y","grid-aec","mcp"]}}}` to its MCP settings, or give it the command `npx -y grid-aec mcp`.
 
 To use the `grid` command as well:
 
@@ -25,14 +26,14 @@ To use the `grid` command as well:
 npm install -g grid-aec
 ```
 
-Claude Code and Codex can also add Grid as a plugin with skills: `/plugin marketplace add gridsh/grid-aec`, then `/plugin install grid@grid` (Claude Code), or `codex plugin marketplace add gridsh/grid-aec` (Codex).
+Claude Code and Codex can also add Grid as a plugin with skills: `/plugin marketplace add gridsh/grid-aec`, then `/plugin install grid@grid` (Claude Code), or `codex plugin marketplace add gridsh/grid-aec`, then `codex plugin add grid@grid` (Codex).
 
 ## First plan
 
 1. `grid init my-home && cd my-home` makes a project folder with a starter `plan.json` of two rooms.
 2. Write the rooms in `plan.rooms`: each room with its use and inside size, the doors and windows by the rooms they join.
 3. `grid write plan.rooms` works out the walls into `plan.json`, `grid check` checks it, and `grid draw --out plan.svg` draws it.
-4. `grid export --format dxf` saves a copy for CAD into `exports/` beside the plan (also `ifc`, `glb`, `obj` and eight more, listed in Commands).
+4. `grid export --format dxf` saves a copy for CAD into `exports/` beside the plan. Also `ifc`, `glb`, `obj`, `usdz`, `geojson`, `json` and `map`. `csv` and `xlsx` need `--what` (a table, such as `rooms`), and `pdf` and `svg` need `--side` or `--section`. For the plan as a PDF, use `grid sheet`.
 
 ```
 room living  "Living room" living  4.0 x 3.5 at 0,0
@@ -44,13 +45,13 @@ window w-kitchen in kitchen east, centred, 1.2 wide
 
 ## Rules for agents
 
-- Read the guide for agents before the first plan. The tool server also serves it as `grid://guide`, and the plan's JSON Schema as `grid://schema/plan`.
+- Read the guide for agents before the first plan. The tool server also serves it as `grid://guide`.
 - Keep what the person asked for with `grid_write_brief`, in their own words, before the first room.
 - Write plans rooms first with `grid_write_rooms` (`grid write`). To change one, read it back with `grid_describe as=rooms`, change the text and write it again. Room boundaries are derived: never edit them by hand.
 - A room's size is to the inside faces of its walls, unless its line says `centre` or `outside`.
-- The plan file is stored in metres. Show the person their own units and record them with a display line (`display m`, `display ft-in`).
+- The plan file is stored in metres. Show the person their own units and record them with a display line: `display m`, or `display ft-in numbers ft` to write plain numbers in feet. Without `numbers`, every length in feet, cm or mm needs its unit, such as `12ft`.
 - Plan checks are general guidance, not the person's local rules. Never present a passing check as code approval.
-- Write "Grid" in sentences and `grid-aec` in code.
+- Write "Grid" in sentences. The npm package is `grid-aec` and the command is `grid`.
 
 ## Docs
 

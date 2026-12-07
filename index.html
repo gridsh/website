@@ -32,7 +32,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <div class="grid-fade" aria-hidden="true"></div>
@@ -72,7 +72,7 @@
           </h1>
 
           <figure class="strip">
-            <canvas data-fig="tower" role="img" aria-label="A residential building, drawn as a schematic that builds itself"></canvas>
+            <canvas data-fig="tower" role="img" aria-label="An illustration of a street, made up by this page. It is not a Grid drawing."></canvas>
             <figcaption>
               <button type="button" data-fig-redraw title="Draw another street">
                 Fig. 1 / Street <b data-fig-readout>—</b>
@@ -125,9 +125,10 @@
               </button>
             </div>
             <p class="body note">
-              This installs the <span class="kbd">grid</span> command. Grid needs Node 22. From a
-              clone instead, run <span class="kbd">npm ci</span> and
-              <span class="kbd">npm run build</span> inside it.
+              This installs the <span class="kbd">grid</span> command. Grid needs Node 22 or
+              later. From a clone instead, run <span class="kbd">npm ci</span> and
+              <span class="kbd">npm run build</span> inside it, then use
+              <span class="kbd">npx --no grid</span>.
             </p>
           </section>
 
@@ -135,8 +136,8 @@
             <h2>Usage</h2>
             <p class="body">
               Grid has no window of its own. You use it from the coding agent you already have:
-              give your agent Grid's tools with one line, then ask for a plan in plain words. The
-              line fetches Grid from npm, so there is nothing to install first.
+              give your agent Grid's tools, then ask for a plan in plain words. Your agent fetches
+              Grid from npm, so all you need first is Node 22 or later.
             </p>
             <div class="body install-box">
               <div class="pm-row" role="group" aria-label="Your agent">
@@ -144,10 +145,15 @@
                 <span class="slash" aria-hidden="true">/</span>
                 <button type="button" class="pm" data-cmd="codex mcp add grid -- npx -y grid-aec mcp" aria-pressed="false">Codex</button>
                 <span class="slash" aria-hidden="true">/</span>
+                <button type="button" class="pm" data-cmd="{&quot;mcpServers&quot;:{&quot;grid&quot;:{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;grid-aec&quot;,&quot;mcp&quot;]}}}" data-prompt="" data-note="Put this in .cursor/mcp.json in your project, or in ~/.cursor/mcp.json for every project. If the file already lists other tools, add only the grid part." aria-pressed="false">Cursor</button>
+                <span class="slash" aria-hidden="true">/</span>
                 <button type="button" class="pm" data-cmd="code --add-mcp '{&quot;name&quot;:&quot;grid&quot;,&quot;type&quot;:&quot;stdio&quot;,&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;grid-aec&quot;,&quot;mcp&quot;]}'" aria-pressed="false">VS Code</button>
                 <span class="slash" aria-hidden="true">/</span>
                 <button type="button" class="pm" data-cmd="copilot mcp add grid -- npx -y grid-aec mcp" aria-pressed="false">Copilot CLI</button>
+                <span class="slash" aria-hidden="true">/</span>
+                <button type="button" class="pm" data-cmd="{&quot;mcpServers&quot;:{&quot;grid&quot;:{&quot;command&quot;:&quot;npx&quot;,&quot;args&quot;:[&quot;-y&quot;,&quot;grid-aec&quot;,&quot;mcp&quot;]}}}" data-prompt="" data-note="For any other AI app on your computer that supports MCP, whichever model it uses. Add this to its MCP settings. If it asks for a command instead, use: npx -y grid-aec mcp" aria-pressed="false">Other AI</button>
               </div>
+              <p class="cmd-note" data-cmd-note aria-live="polite" hidden></p>
               <button type="button" class="install" data-copy aria-label="Copy the command">
                 <span class="prompt" aria-hidden="true">$</span>
                 <span class="cmd" data-cmd-text>claude mcp add grid -- npx -y grid-aec mcp</span>
@@ -155,19 +161,18 @@
               </button>
             </div>
             <div class="body install-box">
-              <div class="pm-row"><span class="pm-label">Then paste this</span></div>
+              <div class="pm-row"><span class="pm-label">Example prompt: try this or write your own</span></div>
               <button type="button" class="install prose" data-copy aria-label="Copy the prompt">
                 <span class="prompt" aria-hidden="true">&gt;</span>
-                <span class="cmd" data-cmd-text>Read Grid's guide for agents first. Then write a plan for a two-bedroom flat of about 70 m², rooms first. Check it, tell me what the checks report, and export a copy as DXF.</span>
+                <span class="cmd" data-cmd-text>Read Grid's guide for agents, then design a two-bedroom lake cabin of about 75 m², rooms first: steep gable roof, one gable end all glass, a deck. Furnish it. Draw the floor plan, sections and facades. Then turn Grid's 3D views into photorealistic renders with your image generation tool: black timber, oak inside, pine forest, dusk. Keep the building's shape. If you can't generate images, tell me. Put it all in one PDF, renders first.</span>
                 <span class="hint" data-copy-hint aria-live="polite">Copy</span>
               </button>
             </div>
             <p class="body note">
-              Change the middle sentence to your own building, then keep going in plain words:
-              move a wall, add a door, add a floor. The same steps also run as commands:
+              Then keep going in plain words: move a wall, add a door, add a floor. The same steps also run as commands:
               <span class="kbd">grid init</span>, <span class="kbd">grid write</span>,
-              <span class="kbd">grid check</span>, <span class="kbd">grid draw</span> and
-              <span class="kbd">grid export</span>.
+              <span class="kbd">grid check</span>, <span class="kbd">grid draw</span>,
+              <span class="kbd">grid sheet</span> and <span class="kbd">grid export</span>.
             </p>
           </section>
 
@@ -180,19 +185,18 @@
                 <span class="tool">Cursor</span>
                 <span class="tool">VS Code</span>
                 <span class="tool">Copilot CLI</span>
-                <span class="tool">Claude desktop</span>
-                <span class="tool extra" style="--i: 0" hidden>DXF · AutoCAD</span>
-                <span class="tool extra" style="--i: 1" hidden>IFC · Revit, SketchUp Pro</span>
-                <span class="tool extra" style="--i: 2" hidden>GLB · 3D tools</span>
-                <span class="tool extra" style="--i: 3" hidden>OBJ · 3D tools</span>
+                <span class="tool extra" style="--i: 0" hidden>DXF · 2D CAD</span>
+                <span class="tool extra" style="--i: 1" hidden>IFC · BIM</span>
+                <span class="tool extra" style="--i: 2" hidden>GLB · 3D</span>
+                <span class="tool extra" style="--i: 3" hidden>OBJ · 3D</span>
                 <span class="tool extra" style="--i: 4" hidden>USDZ · phone AR</span>
-                <span class="tool extra" style="--i: 5" hidden>PDF · print</span>
+                <span class="tool extra" style="--i: 5" hidden>PDF · drawings</span>
                 <span class="tool extra" style="--i: 6" hidden>SVG · drawings</span>
-                <span class="tool extra" style="--i: 7" hidden>CSV · spreadsheets</span>
-                <span class="tool extra" style="--i: 8" hidden>XLSX · spreadsheets</span>
-                <span class="tool extra" style="--i: 9" hidden>GeoJSON · map data</span>
-                <span class="tool extra" style="--i: 10" hidden>JSON · plan data</span>
-                <span class="tool extra" style="--i: 11" hidden>Map · robots</span>
+                <span class="tool extra" style="--i: 7" hidden>CSV · tables</span>
+                <span class="tool extra" style="--i: 8" hidden>XLSX · tables</span>
+                <span class="tool extra" style="--i: 9" hidden>GeoJSON · geometry</span>
+                <span class="tool extra" style="--i: 10" hidden>JSON · geometry</span>
+                <span class="tool extra" style="--i: 11" hidden>PGM · robot map</span>
                 <button type="button" class="tool more" data-more aria-expanded="false">
                   + 12 export formats
                 </button>
@@ -213,15 +217,15 @@
               </div>
               <div class="row">
                 <span class="key"><i>03/</i>preview</span>
-                <span class="what">watch the plan build in 2D and 3D, floor by floor</span>
+                <span class="what">open the plan in your browser, in 2D or 3D, redrawn as it changes</span>
               </div>
               <div class="row">
                 <span class="key"><i>04/</i>check</span>
-                <span class="what">run the plan checks, each figure with its source</span>
+                <span class="what">check that every room has a door and a way out</span>
               </div>
               <div class="row">
                 <span class="key"><i>05/</i>export</span>
-                <span class="what">save a copy for AutoCAD, Revit, SketchUp or 3D tools</span>
+                <span class="what">save a copy as DXF for CAD, IFC for BIM, or GLB and OBJ for 3D tools</span>
               </div>
             </div>
           </section>
@@ -235,7 +239,7 @@
               </a>
               <a class="row" href="https://github.com/gridsh/grid-aec/tree/main/packages/rules">
                 <span class="key"><i>packages/</i>rules</span>
-                <span class="what">checks that apply figures from building codes, each with its source</span>
+                <span class="what">runs the plan checks and writes the report</span>
               </a>
               <a class="row" href="https://github.com/gridsh/grid-aec/tree/main/packages/viewer">
                 <span class="key"><i>packages/</i>viewer</span>
@@ -301,7 +305,7 @@
 
     <div class="grain" aria-hidden="true"></div>
 
-    <script src="scene.js?v=5" defer></script>
-    <script src="site.js?v=5" defer></script>
+    <script src="scene.js?v=6" defer></script>
+    <script src="site.js?v=6" defer></script>
   </body>
 </html>

@@ -59,11 +59,19 @@
     const text = box.querySelector('[data-cmd-text]')
     const copyButton = box.querySelector('[data-copy]')
     const hint = box.querySelector('[data-copy-hint]')
+    const prompt = box.querySelector('.prompt')
+    const note = box.querySelector('[data-cmd-note]')
 
     for (const tab of tabs) {
       tab.addEventListener('click', () => {
         for (const other of tabs) other.setAttribute('aria-pressed', String(other === tab))
         if (text) text.textContent = tab.dataset.cmd
+        // Some agents take a settings file, not a command: no $, and a line on where it goes.
+        if (prompt) prompt.hidden = tab.dataset.prompt === ''
+        if (note) {
+          note.textContent = tab.dataset.note ?? ''
+          note.hidden = !tab.dataset.note
+        }
       })
     }
 

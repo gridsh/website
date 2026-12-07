@@ -28,5 +28,5 @@ Then open <http://localhost:4321>.
 ## After changing a file
 
 `index.html` loads the stylesheet and the scripts with a version on the end
-(`styles.css?v=5`). Raise that number when you change one of them, so browsers that
+(`styles.css?v=6`). Raise that number when you change one of them, so browsers that
 already have the old file fetch the new one.

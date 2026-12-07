@@ -27,7 +27,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=5" />
+    <link rel="stylesheet" href="../styles.css?v=6" />
   </head>
   <body>
     <div class="grid-fade" aria-hidden="true"></div>
@@ -84,12 +84,12 @@
 
               <blockquote>
                 <p>
-                  Grid (grid-aec) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks against building-code figures, draws in 2D and 3D, and exports for CAD.
+                  Grid (grid-aec) is an open-source floor-plan toolkit built for AI agents. A person describes a home or a building in plain words, and the agent draws, measures, checks and changes the plan with Grid. The plan is one structured file (walls, rooms and openings) that Grid validates, checks, draws in 2D and 3D, and exports for CAD.
                 </p>
               </blockquote>
 
               <p>
-                Anyone can use it: homeowners, architects, builders, students. Grid has no window of its own. It runs inside the coding agent a person already uses (Claude Code, Codex, Cursor, VS Code, Copilot CLI or any agent that can read files and run commands), as the <code>grid</code> command and as a tool server with <code>grid_…</code> tools. Licence: Apache-2.0. Needs Node 22.
+                Anyone can use it: homeowners, architects, builders, students. Grid has no window of its own. It runs inside the coding agent a person already uses (Claude Code, Codex, Cursor, VS Code, Copilot CLI or any agent that can read files and run commands), as the <code>grid</code> command and as a tool server with <code>grid_…</code> tools. Licence: Apache-2.0. Needs Node 22 or later.
               </p>
 
               <h2 id="status">Status</h2>
@@ -106,17 +106,22 @@
 
               <h2 id="set-up">Set up</h2>
               <p>
-                To give an agent the tools, add the tool server. The line fetches Grid from npm, so
-                there is nothing to install first:
+                To give an agent the tools, add the tool server. Each way fetches Grid from npm, so all it needs first is Node 22 or later:
               </p>
               <ul>
                 <li>Claude Code: <code>claude mcp add grid -- npx -y grid-aec mcp</code></li>
                 <li>Codex: <code>codex mcp add grid -- npx -y grid-aec mcp</code></li>
+                <li>
+                  Cursor: put <code>{"mcpServers":{"grid":{"command":"npx","args":["-y","grid-aec","mcp"]}}}</code> in <code>.cursor/mcp.json</code> in the project, or in
+                  <code>~/.cursor/mcp.json</code> for every project. If the file already lists other
+                  servers, add only the <code>grid</code> part.
+                </li>
                 <li>VS Code: <code>code --add-mcp '{"name":"grid","type":"stdio","command":"npx","args":["-y","grid-aec","mcp"]}'</code></li>
                 <li>Copilot CLI: <code>copilot mcp add grid -- npx -y grid-aec mcp</code></li>
                 <li>
-                  Any other agent that runs tools on the person's computer:
-                  <code>npx -y grid-aec mcp</code>
+                  Any other AI app on the person's computer that supports MCP, whichever model it uses:
+                  add <code>{"mcpServers":{"grid":{"command":"npx","args":["-y","grid-aec","mcp"]}}}</code> to its MCP settings, or give it the command
+                  <code>npx -y grid-aec mcp</code>.
                 </li>
               </ul>
               <p>To use the <code>grid</code> command as well:</p>
@@ -125,7 +130,8 @@
                 Claude Code and Codex can also add Grid as a plugin with skills:
                 <code>/plugin marketplace add gridsh/grid-aec</code>, then
                 <code>/plugin install grid@grid</code> (Claude Code), or
-                <code>codex plugin marketplace add gridsh/grid-aec</code> (Codex).
+                <code>codex plugin marketplace add gridsh/grid-aec</code>, then
+                <code>codex plugin add grid@grid</code> (Codex).
               </p>
 
               <h2 id="first-plan">First plan</h2>
@@ -145,8 +151,8 @@
                 </li>
                 <li>
                   <code>grid export --format dxf</code> saves a copy for CAD into
-                  <code>exports/</code> beside the plan (also <code>ifc</code>, <code>glb</code>,
-                  <code>obj</code> and eight more, listed in Commands).
+                  <code>exports/</code> beside the plan.
+                  Also <code>ifc</code>, <code>glb</code>, <code>obj</code>, <code>usdz</code>, <code>geojson</code>, <code>json</code> and <code>map</code>. <code>csv</code> and <code>xlsx</code> need <code>--what</code> (a table, such as <code>rooms</code>), and <code>pdf</code> and <code>svg</code> need <code>--side</code> or <code>--section</code>. For the plan as a PDF, use <code>grid sheet</code>.
                 </li>
               </ol>
               <pre><code>room living  "Living room" living  4.0 x 3.5 at 0,0
@@ -159,8 +165,7 @@ window w-kitchen in kitchen east, centred, 1.2 wide</code></pre>
               <ul>
                 <li>
                   Read the guide for agents before the first plan. The tool server also serves it
-                  as <code>grid://guide</code>, and the plan's JSON Schema as
-                  <code>grid://schema/plan</code>.
+                  as <code>grid://guide</code>.
                 </li>
                 <li>
                   Keep what the person asked for with <code>grid_write_brief</code>, in their own
@@ -177,14 +182,13 @@ window w-kitchen in kitchen east, centred, 1.2 wide</code></pre>
                   <code>centre</code> or <code>outside</code>.
                 </li>
                 <li>
-                  The plan file is stored in metres. Show the person their own units and record
-                  them with a display line (<code>display m</code>, <code>display ft-in</code>).
+                  The plan file is stored in metres. Show the person their own units and record them with a display line: <code>display m</code>, or <code>display ft-in numbers ft</code> to write plain numbers in feet. Without <code>numbers</code>, every length in feet, cm or mm needs its unit, such as <code>12ft</code>.
                 </li>
                 <li>
                   Plan checks are general guidance, not the person's local rules. Never present a
                   passing check as code approval.
                 </li>
-                <li>Write "Grid" in sentences and <code>grid-aec</code> in code.</li>
+                <li>Write "Grid" in sentences. The npm package is <code>grid-aec</code> and the command is <code>grid</code>.</li>
               </ul>
 
               <h2 id="docs">Docs</h2>
@@ -270,6 +274,6 @@ window w-kitchen in kitchen east, centred, 1.2 wide</code></pre>
 
     <div class="grain" aria-hidden="true"></div>
 
-    <script src="../site.js?v=5" defer></script>
+    <script src="../site.js?v=6" defer></script>
   </body>
 </html>
